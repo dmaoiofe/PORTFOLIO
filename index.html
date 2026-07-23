@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | 大数据 × AI 应用开发</title>
+  <meta name="description" content="本科大数据专业应届生 - Python / 数据处理 / AI工具实战 / 前端开发" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════
+       MODERN INK WASH PAINTING DESIGN SYSTEM
+       ═══════════════════════════════════════════ */
+
+    :root {
+      /* ── Ink Palette ── */
+      --ink-deep:      #F0EDE8;
+      --ink-body:      #C8C0B8;
+      --ink-mid:       #A09890;
+      --ink-light:     #787068;
+      --ink-faint:     #504840;
+      --ink-wash:      #383028;
+
+      /* ── Rice Paper ── */
+      --paper:         #0D0D0D;
+      --paper-warm:    #141414;
+      --paper-card:    rgba(0,0,0,0.25);
+
+      /* ── Accents ── */
+      --cinnabar:      #D4645C;
+      --cinnabar-light:#E07870;
+      --cinnabar-wash: rgba(180,60,50,0.15);
+      --indigo:        #6BA4CC;
+      --indigo-light:  #80B8DD;
+      --indigo-wash:   rgba(50,90,130,0.15);
+
+      /* ── Spacing ── */
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2.5rem;
+      --space-xl:  4rem;
+      --space-2xl: 6rem;
+      --space-3xl: 8rem;
+
+      /* ── Typography ── */
+      --font-serif:  'Noto Serif SC', 'SimSun', 'STSong', serif;
+      --font-sans:   'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+      --max-width: 1200px;
+      --radius: 4px;
+      --radius-lg: 8px;
+      --radius-xl: 16px;
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: #000;
+      color: var(--ink-body);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Background Video (诗剑行 · 3~15s) ── */
+    .bg-video-wrapper {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .bg-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      filter: grayscale(0.6) contrast(0.85) brightness(1.1);
+      mix-blend-mode: multiply;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+    /* ── Typography ── */
+    .serif { font-family: var(--font-serif); }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--indigo);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--ink-deep);
+      line-height: 1.3;
+      margin-top: 0.4rem;
+    }
+    .section-desc {
+      color: var(--ink-mid);
+      max-width: 500px;
+      margin: 0.8rem auto 0;
+      font-size: 0.95rem;
+    }
+
+    /* ── Ink Wash Card ── */
+    .ink-card {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      box-shadow: none;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .ink-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.03) 0%, transparent 70%),
+        radial-gradient(ellipse at 70% 60%, rgba(255,255,255,0.02) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Ink Spread Hover (cards & interactive elements) ── */
+    .ink-hover {
+      position: relative;
+      overflow: hidden;
+    }
+    .ink-hover::after {
+      content: '';
+      position: absolute;
+      top: var(--ink-y, 50%);
+      left: var(--ink-x, 50%);
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,52,46,0.12) 0%, rgba(43,95,138,0.06) 60%, transparent 100%);
+      transform: translate(-50%, -50%);
+      transition: width 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  height 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+      pointer-events: none;
+    }
+    .ink-hover:hover::after {
+      width: 600px;
+      height: 600px;
+    }
+    .ink-hover:hover {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.05), 0 12px 50px rgba(0,0,0,0.03);
+    }
+
+    /* ── Ripple Effect (for buttons) ── */
+    .ripple-btn {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .ripple-btn:active { transform: scale(0.96); }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,52,46,0.25) 0%, rgba(181,52,46,0.08) 50%, transparent 100%);
+      transform: translate(-50%, -50%) scale(0);
+      animation: ripple-anim 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple-anim {
+      to { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+    }
+
+    /* ── Primary Button (Cinnabar) ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.8rem;
+      background: var(--cinnabar);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 2rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 12px rgba(181,52,46,0.15);
+    }
+    .btn-primary:hover {
+      background: var(--cinnabar-light);
+      box-shadow: 0 4px 20px rgba(181,52,46,0.22);
+    }
+
+    /* ── Secondary Button (Outline) ── */
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.7rem;
+      background: transparent;
+      color: var(--ink-body);
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1.5px solid var(--ink-faint);
+      border-radius: 2rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--cinnabar);
+      color: var(--cinnabar);
+      background: var(--cinnabar-wash);
+    }
+
+    /* ── Tag Pill ── */
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--ink-mid);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .tag-accent {
+      color: #E09088;
+      background: rgba(180,60,50,0.15);
+      border-color: rgba(200,80,70,0.2);
+    }
+    .tag-indigo {
+      color: #90C0E0;
+      background: rgba(50,90,130,0.15);
+      border-color: rgba(70,120,170,0.2);
+    }
+
+    /* ── Metric Box ── */
+    .metric {
+      text-align: center;
+      padding: var(--space-sm);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Skill Bar ── */
+    .skill-item {
+      margin-bottom: 0.6rem;
+    }
+    .skill-header {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-mid);
+      margin-bottom: 0.25rem;
+    }
+    .skill-pct { color: var(--indigo); font-family: var(--font-mono); font-size: 0.7rem; }
+    .skill-track {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cinnabar), var(--indigo));
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    /* ── Tab Buttons ── */
+    .tab-btn {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 2rem;
+      font-size: 0.82rem;
+      font-family: var(--font-serif);
+      color: var(--ink-mid);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: #E0D8D0; background: rgba(255,255,255,0.06); }
+    .tab-btn.active {
+      color: var(--cinnabar);
+      background: var(--cinnabar-wash);
+      border-color: rgba(200,80,70,0.25);
+      font-weight: 600;
+    }
+
+    /* ── Project Content ── */
+    .project-content { display: none; }
+    .project-content.active { display: block; animation: inkFadeUp 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }
+    @keyframes inkFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Dot Navigation ── */
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--ink-faint); transition: background 0.3s ease, transform 0.3s ease; }
+    .dot.active { background: var(--cinnabar); transform: scale(1.3); }
+
+    /* ── Terminal Panel (ink-style code block) ── */
+    .terminal {
+      background: #2C2416;
+      color: #d4c8b0;
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.7;
+      border: 1px solid rgba(180,160,140,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .terminal::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: var(--radius-lg);
+      background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.02) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .terminal-dots {
+      display: flex; gap: 6px; margin-bottom: var(--space-sm);
+    }
+    .terminal-dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .terminal-dots span:nth-child(1) { background: #c88e8e; }
+    .terminal-dots span:nth-child(2) { background: #c8b08e; }
+    .terminal-dots span:nth-child(3) { background: #8eb08e; }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0.8rem 0;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--cinnabar); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--ink-mid);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--cinnabar); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--cinnabar);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Mobile Menu ── */
+    .menu-toggle {
+      display: none; background: none; border: 1px solid var(--ink-faint);
+      border-radius: var(--radius); padding: 0.3rem 0.6rem;
+      font-size: 1.2rem; color: var(--ink-mid); cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .menu-toggle:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+    .mobile-menu {
+      display: none; position: absolute; top: 100%; left: var(--space-md); right: var(--space-md);
+      background: rgba(20,20,20,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: var(--space-sm);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu a {
+      display: block; padding: 0.6rem 1rem;
+      color: var(--ink-body); text-decoration: none;
+      font-size: 0.9rem; font-family: var(--font-serif);
+      border-radius: var(--radius);
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--cinnabar-wash); color: var(--cinnabar); }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: var(--space-lg) 0;
+      text-align: center;
+    }
+    .footer, .footer a { font-size: 0.78rem; color: var(--ink-light); text-decoration: none; }
+    .footer a:hover { color: var(--cinnabar); }
+
+    /* ── SVG Radar Chart ── */
+    .radar-grid { stroke: rgba(255,255,255,0.08); stroke-width: 0.5; fill: none; }
+    .radar-data { fill: rgba(181,52,46,0.06); stroke: var(--cinnabar); stroke-width: 1.2; }
+    .radar-label { font-size: 9px; font-family: var(--font-sans); }
+
+    /* ── Status Bar ── */
+    .status-bar {
+      background: linear-gradient(90deg, var(--cinnabar-wash) 0%, var(--indigo-wash) 100%);
+      border-radius: 2rem; padding: 0.35rem 1rem;
+      font-size: 0.75rem; color: var(--ink-body);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cinnabar); animation: statusPulse 2s infinite; }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .mobile-menu.show { display: block; }
+      .section-title { font-size: 1.6rem; }
+      .ink-card { padding: var(--space-md); }
+      .tab-btn { font-size: 0.72rem; padding: 0.4rem 0.8rem; }
+      .terminal { font-size: 0.65rem; padding: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Background Video (诗剑行 · 3s~15s) ═══ -->
+  <div class="bg-video-wrapper">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="">
+      <source src="hero-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- ═══════════ NAVIGATION ═══════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo"><span>墨</span>· Portfolio</a>
+      <div class="nav-links">
+        <a href="#skills">技 能</a>
+        <a href="#projects">项 目</a>
+        <a href="#contact">联 系</a>
+        <a href="#contact" class="btn-primary" style="padding:0.4rem 1.2rem;font-size:0.75rem;">联系我</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#skills">技 能</a>
+      <a href="#projects">项 目</a>
+      <a href="#contact">联 系</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 1.5rem 3rem;position:relative;z-index:1;">
+    <div style="max-width:800px;text-align:center;position:relative;">
+      <!-- Status -->
+      <div class="status-bar reveal" style="margin-bottom:2rem;">
+        <span class="status-dot"></span> 本科大数据 · 应届 · 可立即入职
+      </div>
+
+      <!-- Heading -->
+      <h1 class="reveal" style="font-family:var(--font-serif);font-size:clamp(2.4rem,7vw,4.5rem);font-weight:900;color:var(--ink-deep);line-height:1.15;margin-bottom:1.2rem;letter-spacing:0.02em;">
+        数据驱动<br/>
+        <span style="background:linear-gradient(135deg,var(--cinnabar),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+          AI 赋能实战
+        </span>
+      </h1>
+
+      <p class="reveal" style="font-size:1.05rem;color:var(--ink-mid);max-width:560px;margin:0 auto 2rem;line-height:1.9;">
+        本科大数据专业应届生，深耕
+        <strong style="color:var(--ink-deep);font-weight:600;">Python · 数据处理 · AI 工具实战 · 前端开发</strong>。
+        具备端到端产品交付意识，擅长将 AI 能力落地到真实业务场景。
+      </p>
+
+      <!-- CTA -->
+      <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:4rem;">
+        <a href="#projects" class="btn-primary ripple-btn">查看项目 →</a>
+        <a href="#contact" class="btn-outline ripple-btn">联系我</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal" style="display:flex;justify-content:center;gap:3rem;">
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--cinnabar);" class="count-up" data-target="4">0</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);">核心项目</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--indigo);" class="count-up" data-target="15">0</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);">技术栈</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--cinnabar);" class="count-up" data-target="100">0</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);">交付意识%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SKILLS ═══════════ -->
+  <section id="skills" style="padding:6rem 1.5rem;position:relative;z-index:1;">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+        <span class="section-label">Skills</span>
+        <h2 class="section-title">技术能力矩阵</h2>
+        <p class="section-desc">覆盖数据处理、AI 工具链、前端工程与后端基础的全栈能力体系</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;">
+        <!-- Card 1 -->
+        <div class="ink-card ink-hover reveal">
+          <div style="font-size:2rem;margin-bottom:1rem;">🐍</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--ink-deep);margin-bottom:1rem;">Python &amp; 数据处理</h3>
+          <div class="skill-item"><div class="skill-header"><span>Python</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Pandas / NumPy</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>数据可视化</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>SQL &amp; 数据库</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="ink-card ink-hover reveal">
+          <div style="font-size:2rem;margin-bottom:1rem;">🤖</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--ink-deep);margin-bottom:1rem;">AI 工具实战</h3>
+          <div class="skill-item"><div class="skill-header"><span>Prompt 工程</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Multi-Agent 架构</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>RAG 检索增强</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>LLM API 集成</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90%"></div></div></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="ink-card ink-hover reveal">
+          <div style="font-size:2rem;margin-bottom:1rem;">⚡</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--ink-deep);margin-bottom:1rem;">前端工程</h3>
+          <div class="skill-item"><div class="skill-header"><span>HTML5 / CSS3</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>JavaScript (ES6+)</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Tailwind CSS</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>响应式设计</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="ink-card ink-hover reveal">
+          <div style="font-size:2rem;margin-bottom:1rem;">🔧</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--ink-deep);margin-bottom:1rem;">工具 &amp; 底座</h3>
+          <div class="skill-item"><div class="skill-header"><span>Git / GitHub</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Vercel / 部署</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Figma 设计协作</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-fill" data-width="70%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Linux / 命令行</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROJECTS ═══════════ -->
+  <section id="projects" style="padding:6rem 1.5rem;position:relative;z-index:1;">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Featured Work</span>
+        <h2 class="section-title">精选项目实战</h2>
+        <p class="section-desc">4 大高含金量系统，覆盖企业级招投标、游戏 AI、零售导购、人才评估等真实落地场景</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-bottom:3rem;">
+        <button class="tab-btn active" data-tab="0">🏗️ 招投标智能分析</button>
+        <button class="tab-btn" data-tab="1">🎮 三角洲战术AI</button>
+        <button class="tab-btn" data-tab="2">🛋️ 墙布AI导购</button>
+        <button class="tab-btn" data-tab="3">📊 AI面试评估</button>
+      </div>
+
+      <!-- Project Panels -->
+      <div class="project-content-container">
+
+        <!-- Proj 0: 招投标 -->
+        <div class="project-content active" data-index="0">
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:start;">
+            <div class="ink-card ink-hover">
+              <span class="tag tag-accent" style="margin-bottom:0.8rem;display:inline-block;">Multi-Agent v2.0</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--ink-deep);margin-bottom:0.8rem;">招投标智能分析系统</h3>
+              <p style="color:var(--ink-mid);font-size:0.88rem;line-height:1.8;margin-bottom:1.2rem;">基于多智能体（Multi-Agent）的智能招投标合同解析与审计系统。支持 PDF 文件拖拽上传与文本输入，具备 PDF 解析 → 提取 Agent → 法务 Agent → 交叉验证的四步流水线。</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.2rem;">
+                <div class="metric"><div class="metric-value" style="color:var(--cinnabar);">75 <small>分</small></div><div class="metric-label">合规评分</div></div>
+                <div class="metric"><div class="metric-value">12+</div><div class="metric-label">风险项统计</div></div>
+                <div class="metric"><div class="metric-value" style="color:var(--indigo);">92%</div><div class="metric-label">置信度</div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="tag">Python</span><span class="tag">Multi-Agent</span><span class="tag">PDF 解析</span><span class="tag">LLM</span><span class="tag">Streamlit</span>
+              </div>
+            </div>
+            <div class="ink-card terminal">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#c8a080;">⚠ 综合风险等级：<span style="background:rgba(180,80,60,0.25);color:#e8a090;padding:0.1rem 0.5rem;border-radius:3px;">中高风险</span></div>
+              <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.8rem;">
+                <span style="color:#b0b0b0;">📋 合规评分：</span><span style="color:#e0c090;font-weight:600;">75 / 100</span>
+                <div style="flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:3px;"><div style="height:100%;width:75%;border-radius:3px;background:linear-gradient(90deg,#c07060,#e0c060,#80b080);"></div></div>
+              </div>
+              <div style="color:#a09080;margin-bottom:0.4rem;">📌 风险项审查警告：</div>
+              <div style="padding-left:0.8rem;border-left:2px solid rgba(200,100,80,0.3);line-height:1.9;margin-bottom:0.8rem;">
+                <div style="color:#d09080;">🔴 违约金条款模糊 → 建议补充具体比例约定</div>
+                <div style="color:#c8b060;">🟡 付款条款 → 缺少明确的分期节点</div>
+                <div style="color:#d09080;">🔴 知识产权归属 → 未明确约定归属方</div>
+                <div style="color:#c8b060;">🟡 验收标准 → 质量标准引用不完整</div>
+              </div>
+              <div style="padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:0.5rem;color:#908070;font-size:0.7rem;">
+                Pipeline:
+                <span style="color:#c0a070;">PDF解析</span> →
+                <span style="color:#a0a0d0;">提取Agent</span> →
+                <span style="color:#90b090;">法务Agent</span> →
+                <span style="color:#c09080;">交叉验证</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proj 1: 三角洲 -->
+        <div class="project-content" data-index="1">
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:start;">
+            <div class="ink-card ink-hover">
+              <span class="tag tag-indigo" style="margin-bottom:0.8rem;display:inline-block;">GHOST-6 战术AI</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--ink-deep);margin-bottom:0.8rem;">三角洲参谋部·GHOST-6</h3>
+              <p style="color:var(--ink-mid);font-size:0.88rem;line-height:1.8;margin-bottom:1.2rem;">面向《三角洲行动》硬核战术射击游戏的 AI 战术助手。支持战术对话、实时市场行情、武器图鉴、地图跑图攻略——零号大坝跑刀配装、M4A1 改装、撤离点规划等。</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.2rem;">
+                <div class="metric"><div class="metric-value" style="color:var(--indigo);">8+</div><div class="metric-label">地图攻略</div></div>
+                <div class="metric"><div class="metric-value">30+</div><div class="metric-label">武器图鉴</div></div>
+                <div class="metric"><div class="metric-value" style="color:var(--cinnabar);">实时</div><div class="metric-label">行情推送</div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="tag">RAG</span><span class="tag">知识库</span><span class="tag">LLM</span><span class="tag">实时API</span><span class="tag">Python</span>
+              </div>
+            </div>
+            <div class="ink-card terminal">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <div style="margin-bottom:0.8rem;">
+                <div style="color:#a0c0e0;margin-bottom:0.3rem;">🪖 玩家: <span style="color:#d4c8b0;">零号大坝跑刀推荐什么配装？</span></div>
+                <div style="color:#90b090;margin-bottom:0.4rem;">🤖 GHOST-6:</div>
+                <div style="padding-left:0.5rem;line-height:1.8;">
+                  <div>🗡️ 推荐配装【零号大坝·跑刀流】：</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.3rem;margin-top:0.3rem;">
+                    <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#908070;">主武器</span><br/><span style="color:#e0d0b0;">M9 军刀</span><br/><span style="color:#706050;">近战高伤</span></div>
+                    <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#908070;">防具</span><br/><span style="color:#e0d0b0;">轻甲 Lv.3</span><br/><span style="color:#706050;">高机动</span></div>
+                    <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#908070;">撤离点</span><br/><span style="color:#e0d0b0;">A / D</span><br/><span style="color:#706050;">南侧优先</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.06);">
+                <div style="color:#a09080;font-size:0.7rem;margin-bottom:0.5rem;">🔫 热门武器改装方案：</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                  <div style="padding:0.5rem;border:1px solid rgba(255,255,255,0.06);border-radius:4px;">
+                    <div style="color:#c0a070;font-weight:600;font-size:0.75rem;">M4A1 改装</div>
+                    <div style="color:#908870;font-size:0.65rem;">消音器 + 全息瞄具 + 前握把</div>
+                    <div style="color:#90b090;font-size:0.65rem;">稳定度 +35%</div>
+                  </div>
+                  <div style="padding:0.5rem;border:1px solid rgba(255,255,255,0.06);border-radius:4px;">
+                    <div style="color:#c09080;font-weight:600;font-size:0.75rem;">K416 突击</div>
+                    <div style="color:#908870;font-size:0.65rem;">补偿器 + 红点 + 扩容弹匣</div>
+                    <div style="color:#90b090;font-size:0.65rem;">射速 +20%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proj 2: 墙布 -->
+        <div class="project-content" data-index="2">
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:start;">
+            <div class="ink-card ink-hover">
+              <span class="tag tag-accent" style="margin-bottom:0.8rem;display:inline-block;">15年老店 · 数字升级</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--ink-deep);margin-bottom:0.8rem;">温馨墙布·金牌导购</h3>
+              <p style="color:var(--ink-mid);font-size:0.88rem;line-height:1.8;margin-bottom:1.2rem;">面向传统家装零售行业的 24 小时 AI 导购与智能报价系统。支持材质对比、在线报价计算（自动计算材料费、人工费、辅料费及损耗率）、环保推荐与施工指南。</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.2rem;">
+                <div class="metric"><div class="metric-value" style="color:var(--cinnabar);">24h</div><div class="metric-label">在线服务</div></div>
+                <div class="metric"><div class="metric-value">100+</div><div class="metric-label">墙布款式</div></div>
+                <div class="metric"><div class="metric-value" style="color:var(--indigo);">智能</div><div class="metric-label">报价引擎</div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">知识图谱</span><span class="tag">FastAPI</span><span class="tag">微信集成</span>
+              </div>
+            </div>
+            <div class="ink-card terminal">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <div style="margin-bottom:0.6rem;color:#a09080;font-size:0.7rem;">🧮 报价计算（以 30㎡ 客厅为例）：</div>
+              <div style="background:rgba(255,255,255,0.03);padding:0.8rem;border-radius:6px;margin-bottom:0.8rem;line-height:2;">
+                <div style="display:flex;justify-content:space-between;"><span style="color:#b0a090;">📐 材料费（¥68/㎡ × 33㎡ 含损耗）</span><span style="color:#e0d0b0;">¥2,244</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#b0a090;">👷 人工费（¥25/㎡ × 30㎡）</span><span style="color:#e0d0b0;">¥750</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#b0a090;">🧴 辅料费（基膜+糯米胶）</span><span style="color:#e0d0b0;">¥380</span></div>
+                <div style="display:flex;justify-content:space-between;color:#807060;font-size:0.65rem;"><span>📦 损耗率</span><span>10%（预计 ¥224）</span></div>
+                <div style="display:flex;justify-content:space-between;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.06);font-weight:700;"><span style="color:#e0d0b0;">💰 合计报价</span><span style="color:#c0a070;">¥3,374</span></div>
+              </div>
+              <div style="color:#a09080;font-size:0.7rem;margin-bottom:0.4rem;">📋 材质自动对比推荐：</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem;">
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#90b090;">🌿 无纺布</span><br/><span style="color:#706050;">环保首选</span><br/><span style="color:#c0a870;">¥68/㎡</span></div>
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#c0b890;">✨ PVC</span><br/><span style="color:#706050;">性价比高</span><br/><span style="color:#c0a870;">¥45/㎡</span></div>
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;font-size:0.7rem;"><span style="color:#b0a0d0;">🧵 纯纸</span><br/><span style="color:#706050;">高端质感</span><br/><span style="color:#c0a870;">¥128/㎡</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proj 3: AI面试 -->
+        <div class="project-content" data-index="3">
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:start;">
+            <div class="ink-card ink-hover">
+              <span class="tag tag-indigo" style="margin-bottom:0.8rem;display:inline-block;">v2.0-Enterprise</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--ink-deep);margin-bottom:0.8rem;">AI 面试评估系统</h3>
+              <p style="color:var(--ink-mid);font-size:0.88rem;line-height:1.8;margin-bottom:1.2rem;">面向企业级招聘的智能化面试与人才评估大屏系统。提供数据大盘 Dashboard、题库管理（Excel 导入导出 + 多维筛选）、面试控制台与各能力维度平均得分雷达图分析。</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.2rem;">
+                <div class="metric"><div class="metric-value">6+</div><div class="metric-label">评估维度</div></div>
+                <div class="metric"><div class="metric-value" style="color:var(--cinnabar);">500+</div><div class="metric-label">题库容量</div></div>
+                <div class="metric"><div class="metric-value" style="color:var(--indigo);">Excel</div><div class="metric-label">导入导出</div></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="tag">React</span><span class="tag">ECharts</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">ExcelJS</span>
+              </div>
+            </div>
+            <div class="ink-card terminal">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem;margin-bottom:0.8rem;">
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;"><div style="color:#c0a070;font-size:1rem;font-weight:700;">128</div><div style="color:#706050;font-size:0.6rem;">总面试数</div></div>
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;"><div style="color:#90b090;font-size:1rem;font-weight:700;">87%</div><div style="color:#706050;font-size:0.6rem;">通过率</div></div>
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;"><div style="color:#a0a0d0;font-size:1rem;font-weight:700;">4.2</div><div style="color:#706050;font-size:0.6rem;">平均分</div></div>
+                <div style="background:rgba(255,255,255,0.04);padding:0.5rem;border-radius:4px;text-align:center;"><div style="color:#c09080;font-size:1rem;font-weight:700;">32min</div><div style="color:#706050;font-size:0.6rem;">均面试时长</div></div>
+              </div>
+              <div style="color:#a09080;font-size:0.7rem;margin-bottom:0.5rem;">📊 能力维度雷达图分析：</div>
+              <div style="text-align:center;">
+                <svg viewBox="0 0 200 200" style="width:160px;height:160px;">
+                  <polygon points="100,20 176,58 168,138 32,138 24,58" class="radar-grid"/>
+                  <polygon points="100,35 167,68 160,130 40,130 33,68" class="radar-grid"/>
+                  <polygon points="100,55 155,80 150,118 50,118 45,80" class="radar-grid"/>
+                  <polygon points="100,30 170,62 158,130 48,130 30,62" class="radar-data"/>
+                  <text x="100" y="12" class="radar-label" fill="var(--cinnabar)" text-anchor="middle">沟通</text>
+                  <text x="180" y="62" class="radar-label" fill="var(--indigo)" text-anchor="start">技术</text>
+                  <text x="170" y="142" class="radar-label" fill="#5a8a5a" text-anchor="start">逻辑</text>
+                  <text x="100" y="155" class="radar-label" fill="#c09060" text-anchor="middle">协作</text>
+                  <text x="12" y="142" class="radar-label" fill="#b07090" text-anchor="end">创新</text>
+                  <text x="22" y="62" class="radar-label" fill="#70a0b0" text-anchor="end">学习</text>
+                </svg>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-top:0.5rem;font-size:0.6rem;">
+                <span style="color:var(--cinnabar);">沟通 4.5</span>
+                <span style="color:var(--indigo);">技术 4.0</span>
+                <span style="color:#5a8a5a;">逻辑 4.3</span>
+                <span style="color:#c09060;">协作 4.1</span>
+                <span style="color:#b07090;">创新 3.8</span>
+                <span style="color:#70a0b0;">学习 4.6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:1.5rem;">
+        <button class="dot active" data-tab="0"></button>
+        <button class="dot" data-tab="1"></button>
+        <button class="dot" data-tab="2"></button>
+        <button class="dot" data-tab="3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section id="contact" style="padding:6rem 1.5rem;position:relative;z-index:1;">
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">期待与你连接</h2>
+        <p class="section-desc">本科大数据应届生，具备端到端产品交付能力，期待与优秀的团队并肩作战</p>
+      </div>
+
+      <div class="ink-card reveal" style="padding:3rem;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+          <!-- Contact Info -->
+          <div>
+            <div style="display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:1.5rem;">
+              <div style="width:2.2rem;height:2.2rem;border-radius:var(--radius);background:var(--cinnabar-wash);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:var(--cinnabar);">📧</div>
+              <div>
+                <div style="font-family:var(--font-serif);font-weight:600;color:var(--ink-deep);font-size:0.9rem;">电子邮箱</div>
+                <a href="mailto:2646356294@qq.com" style="color:var(--indigo);font-size:0.82rem;text-decoration:none;transition:color 0.2s;">2646356294@qq.com</a>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:1.5rem;">
+              <div style="width:2.2rem;height:2.2rem;border-radius:var(--radius);background:var(--indigo-wash);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:var(--indigo);">🐙</div>
+              <div>
+                <div style="font-family:var(--font-serif);font-weight:600;color:var(--ink-deep);font-size:0.9rem;">GitHub</div>
+                <a href="https://github.com/dmaoiofe" target="_blank" rel="noopener" style="color:var(--indigo);font-size:0.82rem;text-decoration:none;transition:color 0.2s;">github.com/dmaoiofe</a>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:0.8rem;">
+              <div style="width:2.2rem;height:2.2rem;border-radius:var(--radius);background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📝</div>
+              <div>
+                <div style="font-family:var(--font-serif);font-weight:600;color:var(--ink-deep);font-size:0.9rem;">技术博客</div>
+                <a href="#" style="color:var(--indigo);font-size:0.82rem;text-decoration:none;">掘金 / CSDN / 知乎</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="width:4rem;height:4rem;border-radius:50%;background:linear-gradient(135deg,var(--cinnabar-wash),var(--indigo-wash));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1rem;">🚀</div>
+            <div style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--ink-deep);margin-bottom:0.5rem;">开放合作机会</div>
+            <p style="color:var(--ink-mid);font-size:0.82rem;margin-bottom:1rem;">欢迎交流技术、聊项目、探讨 AI 应用落地场景<br/>本科大数据 · 应届 · 可立即入职</p>
+            <div class="status-bar" style="font-size:0.7rem;">
+              <span class="status-dot"></span> Available for work
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div style="max-width:var(--max-width);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.5rem;">
+      <span>© 2026 Portfolio</span>
+      <span style="color:rgba(255,255,255,0.1);">·</span>
+      <span>Built with ❤️ &amp; AI</span>
+      <span style="color:rgba(255,255,255,0.1);">·</span>
+      <a href="#hero">回到顶部 ↑</a>
+      <a href="https://github.com/dmaoiofe" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script>
+  (function() {
+    /* ── Navbar scroll ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ── Mobile menu ── */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('show'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('show'));
+    });
+
+    /* ── Ripple Effect ── */
+    document.querySelectorAll('.ripple-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top = (e.clientY - rect.top) + 'px';
+        this.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+
+    /* ── Ink Hover (mouse-position tracking for directional spread) ── */
+    document.querySelectorAll('.ink-hover').forEach(el => {
+      el.addEventListener('mouseenter', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        this.style.setProperty('--ink-x', x + '%');
+        this.style.setProperty('--ink-y', y + '%');
+      });
+    });
+
+    /* ── Tab Switching ── */
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.project-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+
+      const btn = document.querySelector(`.tab-btn[data-tab="${index}"]`);
+      const content = document.querySelector(`.project-content[data-index="${index}"]`);
+      const dot = document.querySelector(`.dot[data-tab="${index}"]`);
+      if (btn) btn.classList.add('active');
+      if (content) content.classList.add('active');
+      if (dot) dot.classList.add('active');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('.dot').forEach(dot => {
+      dot.addEventListener('click', () => switchTab(dot.dataset.tab));
+    });
+
+    /* ── Scroll Reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width || bar.style.width;
+          });
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── Count Up ── */
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target, target = parseInt(el.dataset.target),
+                suffix = target === 100 ? '%' : '+',
+                duration = 2000, start = performance.now();
+          function update(now) {
+            const elapsed = now - start, progress = Math.min(elapsed / duration, 1),
+                  eased = 1 - Math.pow(1 - progress, 3),
+                  current = Math.floor(eased * target);
+            el.textContent = current + (target === 100 ? '%' : '');
+            if (progress < 1) requestAnimationFrame(update);
+            else el.textContent = target + suffix;
+          }
+          requestAnimationFrame(update);
+          countObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.count-up[data-target]').forEach(el => countObserver.observe(el));
+
+    /* ── Smooth scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    console.log('%c墨· Portfolio %c| %c大数据 × AI 应用开发',
+      'color: #B5342E; font-size: 16px; font-weight: bold; font-family: serif;',
+      '', 'color: #2B5F8A;');
+  })();
+  </script>
+</body>
+</html>
